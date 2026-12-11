@@ -1,8 +1,6 @@
 # GoMeet
 
-Google Meet-style video call app (Angular + Capacitor + LiveKit + Firebase) with one extra
-feature: any participant can swap their real camera for a pre-recorded looping video (with audio),
-published in place of their own camera, without leaving the call.
+Google Meet-style video call app (Angular + Capacitor + LiveKit + Firebase) built to explore real-time media. Participants can switch their camera to a custom pre-recorded video source (with audio) mid-call: the published tracks are replaced live, with no renegotiation and no interruption for the other participants.
 
 ## Structure
 
@@ -71,14 +69,13 @@ people in the same room.
 The `.env` file at the root already comes filled in with everything needed for this to work
 without signing up anywhere: local LiveKit + Firestore emulator.
 
-### Testing clip upload
+### Uploading a clip
 
 Each person uploads their own pre-recorded clip directly through the app ("Switch media" modal →
 "Upload clip"). The file goes to Netlify Blobs (locally: an isolated store from `netlify dev`; in
 production: the site's real Blobs) and only the metadata (name, owner) goes to Firestore. There's
 no curated "shared" library in this first version — each participant uses the clips they
-themselves uploaded, which is already enough for the gag (the clip is published as the person's
-own camera during the call; other participants never need to access it directly).
+themselves uploaded.
 
 ## Going to production — also 100% free, no credit card
 
@@ -118,10 +115,3 @@ required).
 At the end of these steps you'll have a public URL (something like `fakevideo-xxx.netlify.app`)
 that anyone can open in a browser, from any network, at no cost as long as usage stays within each
 service's free quotas (well above what a fun test with your team consumes).
-
-## Responsible use
-
-Swapping a camera for a recorded clip only shows as marked (clapperboard icon) on the screen of
-whoever is controlling that participant — for everyone else, the video appears normally, as if it
-were the real camera. Use only in contexts where all participants know about and consent to the
-gag or test; avoid scenarios that rely on verified real presence (exams, interviews, etc.).
